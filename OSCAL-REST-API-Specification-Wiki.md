@@ -13,6 +13,12 @@ For example, if a user only has access to two out of six SSPs within the impleme
 
 NOTE: The decision as to whether this use case would return `401` or `404` is implementation specific. While `401` is the correct response, some security practitioners believe it is better to return a `404` error so that a malicious user cannot know the difference between content that doesn't exist and content for which the user is not authorized.
 
+## FORMAT SPECIFICATION
+
+The OSCAL specification fully supports XML and JSON, and partially supports YAML. Further, the OpenAPI specification can handle both XML and JSON formats. Any fully compliant implementation of the OSCAL REST OpenAPI specification must handle both XML and JSON formats for all methods and endpoints.
+
+The format must be specified by setting the `Content-type` header to either `application/json` or `text/xml`.
+
 ## CONVENTIONS AND ORGANIZATION
 
 In the content below, all endpoint syntax is provided as:
