@@ -2,7 +2,7 @@ The proposed OSCAL REST API specification is defined using the OpenAPI 3.0 stand
 
 Each OSCAL model has a primary set of REST API endpoints for the OSCAL content itself, as well as endpoints for snapshots and attachments. OSCAL profiles have an additional set of endpoints related to resolved profiles and snapshots of resolved profiles.
 
-| The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using either<br />**Swagger** : [https://editor.swagger.io/?url=https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://editor.swagger.io/?url=https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br />OR<br />**Smart API** : [https://smart-api.info/editor/?url=https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://smart-api.info/editor/?url=https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml) |
+| The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.0](https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.0) |
 | --- |
 
 ## ACCESS CONTROL
@@ -15,9 +15,10 @@ NOTE: The decision as to whether this use case would return `401` or `404` is im
 
 ## FORMAT SPECIFICATION
 
-The OSCAL specification fully supports XML and JSON, and partially supports YAML. Further, the OpenAPI specification can handle both XML and JSON formats. Any fully compliant implementation of the OSCAL REST OpenAPI specification must handle both XML and JSON formats for all methods and endpoints.
-
-The format must be specified by setting the `Content-type` header to either `application/json` or `text/xml`.
+The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the `GET` methods that return OSCAL content honors the `Content-type` HTTP header. Set this to:
+- `application/json` when the OSCAL file in JSON format;
+- `text/xml` when the OSCAL file in XML format; or
+- `text/yaml` when the OSCAL file in YAML format.
 
 ## CONVENTIONS AND ORGANIZATION
 
