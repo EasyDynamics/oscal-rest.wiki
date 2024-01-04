@@ -15,10 +15,10 @@ NOTE: The decision as to whether this use case would return `401` or `404` is im
 
 ## FORMAT SPECIFICATION
 
-The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the `GET` methods that return OSCAL content honors the `Content-type` HTTP header. Set this to:
-- `application/json` when the OSCAL file in JSON format;
-- `text/xml` when the OSCAL file in XML format; or
-- `text/yaml` when the OSCAL file in YAML format.
+The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the `GET` methods that return OSCAL content must honor the `Content-type` HTTP header. When set to:
+- `application/json` return the OSCAL file in JSON format;
+- `application/xml` (preferred by RFC 7303) or `text/xml` (deprecated by RFC 7303) or `application/oscal+xml` return the OSCAL file in XML format; or
+- `application/yaml` or `text/yaml` return the OSCAL file in YAML format.
 
 ## CONVENTIONS AND ORGANIZATION
 
