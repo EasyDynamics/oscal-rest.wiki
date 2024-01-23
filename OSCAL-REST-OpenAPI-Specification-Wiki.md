@@ -2,7 +2,7 @@ The proposed OSCAL REST OpenAPI specification is defined using the OpenAPI 3.0 s
 
 Each OSCAL model has a primary set of REST API endpoints for the OSCAL content itself, as well as endpoints for snapshots and attachments. OSCAL profiles have an additional set of endpoints related to resolved profiles and snapshots of resolved profiles.
 
-| The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.0](https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.0) |
+| The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.1](https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.1) |
 | --- |
 
 ## ACCESS CONTROL
