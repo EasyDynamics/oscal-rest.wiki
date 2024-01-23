@@ -13,7 +13,7 @@ For example, if a user only has access to two out of six SSPs within the impleme
 
 NOTE: The decision as to whether this use case would return `401` or `404` is implementation specific. While `401` is the correct response, some security practitioners believe it is better to return a `404` error so that a malicious user cannot know the difference between content that doesn't exist and content for which the user is not authorized.
 
-## FORMAT SPECIFICATION
+## SPECIFICATION FORMAT 
 
 The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the following method/endpoint combinations must honor the `Content-type` HTTP header for JSON, XML, and YAML:
 - `GET /[model-name]/{Identifier}`
