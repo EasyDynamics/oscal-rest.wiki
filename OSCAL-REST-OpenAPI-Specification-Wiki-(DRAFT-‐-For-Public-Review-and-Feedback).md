@@ -5,6 +5,11 @@ Each OSCAL model has a primary set of REST API endpoints for the OSCAL content i
 | The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.1](https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest/0.2.1) |
 | --- |
 
+## FEEDBACK
+This is a DRAFT specification. Feedback is welcome and encouraged!
+
+The best way to express feedback or request changes about this DRAFT specification is by opening a new [GitHub issue](https://github.com/EasyDynamics/oscal-rest/issues) or by commenting on an existing issue if one already exists on the topic.
+
 ## ACCESS CONTROL
 
 The implementation enforces access control based on an asserted identity or access token as described in the [_OpenAPI Guide's Authentication and Authorization_](https://swagger.io/docs/specification/authentication/) section, and only responds with content to which the asserted identity has access.
