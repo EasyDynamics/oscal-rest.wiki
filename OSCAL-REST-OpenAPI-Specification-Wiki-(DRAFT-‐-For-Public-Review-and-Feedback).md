@@ -20,22 +20,35 @@ NOTE: The decision as to whether this use case would return `401` or `404` is im
 
 ## SPECIFICATION FORMAT 
 
-The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the following method/endpoint combinations must honor the `Content-type` HTTP header for JSON, XML, and YAML:
+### Client Requests OSCAL Files From Server
+The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the following method/endpoint combinations must honor the `Accept` HTTP header for JSON, XML, and YAML:
 - `GET /[model-name]/{Identifier}`
 - `GET /[model-name]/{Identifier}/snapshot/{Identifier}`
 - `GET /profile/{Identifier}/resolved-catalog`
 - `GET /profile/{Identifier}/resolved-snapshot/{Identifier}`
 
-When `Content-type` is set to:
-- `application/json` return the OSCAL file in JSON format;
+When `Accept` is set to:
+- `application/json` or `application/oscal+json` return the OSCAL file in JSON format;
 - `application/xml` (preferred by RFC 7303) or `text/xml` (deprecated by RFC 7303) or `application/oscal+xml` return the OSCAL file in XML format; or
 - `application/yaml` or `text/yaml` return the OSCAL file in YAML format.
+
+When returning the OSCAL file, the server must set the `Content-type` header to:
+- `application/json` when returning the OSCAL file in JSON format;
+- `application/xml` when returning the OSCAL file in XML format; or
+- `application/yaml` when return the OSCAL file in YAML format.
+
+### Client Sends OSCAL Files To Server
 
 Similarly, XML, JSON or YAML OSCAL files may be used with the following method/endpoint combinations:
 - `POST /[model-name]`
 - `PUT /[model-name]/{Identifier}`
 
-The implementation must accept all three OSCAL formats. A file uploaded using any one of the three formats must be made available in all three formats for the above GET method/endpoint combinations. 
+In these cases, the Client must include the `Content-type` HTML header and set it to one of the following:
+- `application/json` when sending an OSCAL file in JSON format;
+- `application/xml` when sending an OSCAL file in XML format; or
+- `application/yaml` when sending an OSCAL file in YAML format.
+
+The implementation must accept all three OSCAL formats. A file sent to the server in any one of the three formats must be made available in all three formats for the above GET method/endpoint combinations. 
 
 ## CONVENTIONS AND ORGANIZATION
 
