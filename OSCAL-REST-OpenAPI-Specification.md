@@ -7,7 +7,7 @@ Each OSCAL model has a primary set of REST API endpoints for the OSCAL content i
 | The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest](https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest) |
 | --- |
 
-## FEEDBACK
+## Please Provide Feedback
 This is a DRAFT specification. Feedback is welcome and encouraged!
 
 The best way to express feedback or request changes about this DRAFT specification is by opening a new [GitHub issue](https://github.com/EasyDynamics/oscal-rest/issues) or by commenting on an existing issue if one already exists on the topic.
@@ -46,7 +46,7 @@ In these cases, the Client must include the `Content-type` HTML header and set i
 
 The implementation must accept all three OSCAL formats. A file sent to the server in any one of the three formats must be made available in all three formats for the above GET method/endpoint combinations. 
 
-## CONVENTIONS AND ORGANIZATION
+## Conventions and Organization
 
 In the content below, all endpoint syntax is provided as:
 
@@ -71,8 +71,8 @@ The remaining sections of this document are organized as follows:
 - **Snapshot Endpoints** – endpoints that allow the creation and management of snapshots for a given OSCAL file, providing for version history.
 - **Attachment Endpoints** – endpoints that allow any file type to be attached to an OSCAL file.
 - **Profile Resolution Endpoints** – endpoints that perform live profile resolution and the management of snapshot-in-time profile resolution.
----
-## PRIMARY ENDPOINTS
+
+## Primary Endpoints
 
 The following methods apply to every defined OSCAL model.
 
@@ -96,7 +96,7 @@ The following methods apply to every defined OSCAL model.
  `"href" : "https://api.example.com/catalog/a81f0611-3404-40d9-9d97-fcb067989af8"`
   - If the catalog is public/read-only or the user has access, this would resolve by any OSCAL tool that can reach `api.example.com`.
 ---
-## SNAPSHOTS ENDPOINTS
+## Snapshot Endpoints
 
 The following methods are available for making and managing point-in-time snapshots of an OSCAL file.
 
@@ -113,7 +113,7 @@ The following methods are available for making and managing point-in-time snapsh
 - No `PUT`: Due to the nature of snapshots, there is no `PUT`, as we would never replace a snapshot.
 - Limited Patching: We only allow patching for purposes of adding properties to the metadata or updating an import statement to point to a snapshot of the upstream item. We are considering whether the specification should formally limit a snapshot PATCH to only those functions.
 ---
-## ATTACHMENT ENDPOINTS
+## Attachment Endpoints
 
 The following methods are available for managing attachments associated with an OSCAL file.
 
@@ -144,7 +144,7 @@ An SSP's authorization boundary diagram exists as a PDF attachment. (`boundary.p
 with the value:
 `https://api.example.com/system-security-plan/{ssp-uuid-value}/attachment/{attachment-uuid-value}`
 ---
-## PROFILE RESOLUTION ENDPOINTS
+## Profile Resolution Endpoints
 
 For OSCAL profiles, there are also resolved profile methods.
 
@@ -168,7 +168,7 @@ NOTES:
 ---
 # SUPPORTING INFORMATION
 
-## SPECIFICATION VERSION IDENTIFICATION 
+## Specification Versioning  
 
 The OSCAL REST OPEN API Specification uses [Semantic Versioning 2.0](https://semver.org/), which is summarized on the web site as follows:
 ```
@@ -180,7 +180,7 @@ PATCH version when you make backward compatible bug fixes
 Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
 ```
 
-### IDENTIFYING SPECIFICATION VERSION IN SYNTAX
+### Identifying Specification Version in Syntax
 Methods for identifying the specification version number as part of the REST API syntax are being considered as part of [this issue](https://github.com/EasyDynamics/oscal-rest/issues/79). Please review the issue and provide feedback on this important topic area.
 
 Consistent with REST API best practices, candidate options include:
@@ -202,13 +202,13 @@ Note that if URI Versioning is selected, the examples above would instead be `GE
 ---
 # SECURITY CONSIDERATIONS
 
-## TLS 1.3 OR HIGHER
+## TLS 1.3 or Higher
 
 Any server implementation of the API specification should enforce TLS 1.3 or higher for communication with API clients to ensure confidentiality of sensitive security information, as well as to ensure the integrity of all information exchanged. As of January 1, 2024, [NIST SP 800-52r2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf) requires TLS 1.3 for U.S. Federal government systems.
 
 TLS should be implemented using FIPS 140-2 or 140-3 validated cryptographic modules. This is required for U.S. Federal government systems. 
 
-## ACCESS CONTROL
+## Access Control
 
 The implementation must enforce access control based on an asserted identity or access token as described in the [_OpenAPI Guide's Authentication and Authorization_](https://swagger.io/docs/specification/authentication/) section, and only responds with content to which the asserted identity has access.
 
