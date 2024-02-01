@@ -1,3 +1,5 @@
+# DRAFT ‐ For Public Review and Feedback
+
 The proposed OSCAL REST OpenAPI specification is defined using the OpenAPI 3.0 standard. It addresses both OSCAL XML and OSCAL JSON content for all seven OSCAL models and provides for identity assertion.
 
 Each OSCAL model has a primary set of REST API endpoints for the OSCAL content itself, as well as endpoints for snapshots and attachments. OSCAL profiles have an additional set of endpoints related to resolved profiles and snapshots of resolved profiles.
