@@ -30,7 +30,7 @@ The `{model-name}` is always one of the seven root-level OSCAL model names exact
 - `assessment-results`
 - `plan-of-action-and-milestones`
 
-Further, the REST API specification requires implementation-assigned unique identifiers, indicated in the endpoint syntax with `{identifier}`. The implementation should generate UUID v4 or v5 values and assign them to OSCAL files and snapshots. Please note, as with the OSCAL specification itself, the alphabetic characters `a – f` representing hexadecimal values 10 – 15 within a UUID value should always be expressed as lower-case.
+Further, the REST API specification requires implementation-assigned unique identifiers, indicated in the endpoint syntax with `{identifier}`.  Implementers *should* consider the use of [RFC-4122 compliant](https://datatracker.ietf.org/doc/html/rfc4122) v4 or v5 UUIDs to identify OSCAL files and snapshots.
 
 The remaining sections of this document are organized as follows:
 
