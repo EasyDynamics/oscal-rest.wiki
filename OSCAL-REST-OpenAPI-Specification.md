@@ -1,6 +1,6 @@
 # DRAFT ‐ For Public Review and Feedback
 
-The proposed OSCAL REST OpenAPI specification is defined using the OpenAPI 3.0 standard. It addresses both OSCAL XML, OSCAL JSON and OSCAL YAML content for all seven OSCAL models and provides for identity assertion.
+The proposed OSCAL REST OpenAPI specification is defined using the OpenAPI 3.0 standard. It addresses OSCAL XML, OSCAL JSON and OSCAL YAML content for all seven OSCAL models and provides for identity assertion.
 
 Each OSCAL model has a primary set of REST API endpoints for the OSCAL content itself, as well as endpoints for snapshots and attachments. OSCAL profiles have an additional set of endpoints related to resolved profiles and snapshots of resolved profiles.
 
@@ -13,38 +13,7 @@ This is a DRAFT specification. Feedback is welcome and encouraged!
 The best way to express feedback or request changes about this DRAFT specification is by opening a new [GitHub issue](https://github.com/EasyDynamics/oscal-rest/issues) or by commenting on an existing issue if one already exists on the topic.
 
 
-# SPECIFICATION FORMAT 
 
-
-## Client Requests OSCAL Files From Server
-The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the following method/endpoint combinations must honor the `Accept` HTTP header for JSON, XML, and YAML:
-- `GET /[model-name]/{Identifier}`
-- `GET /[model-name]/{Identifier}/snapshot/{Identifier}`
-- `GET /profile/{Identifier}/resolved-catalog`
-- `GET /profile/{Identifier}/resolved-snapshot/{Identifier}`
-
-When `Accept` is set to:
-- `application/json` or `application/oscal+json` return the OSCAL content in JSON format;
-- `application/xml` (preferred by RFC 7303) or `text/xml` (deprecated by RFC 7303) or `application/oscal+xml` return the OSCAL content in XML format; or
-- `application/yaml` or `text/yaml` return the OSCAL content in YAML format.
-
-When returning the OSCAL content, the implementation _must_ set the `Content-type` header to:
-- `application/json` when returning the OSCAL content in JSON format;
-- `application/xml` when returning the OSCAL content in XML format; or
-- `application/yaml` when return the OSCAL content in YAML format.
-
-### Client Sends OSCAL Files To Server
-
-Similarly, XML, JSON or YAML OSCAL files may be used with the following method/endpoint combinations:
-- `POST /[model-name]`
-- `PUT /[model-name]/{Identifier}`
-
-In these cases, the client must include the `Content-type` HTML header and set it to one of the following:
-- `application/json` when sending an OSCAL file in JSON format;
-- `application/xml` when sending an OSCAL file in XML format; or
-- `application/yaml` when sending an OSCAL file in YAML format.
-
-The implementation _must_ accept all three OSCAL formats. OSCAL content sent to the server in any one of the three formats _must_ be made available in all three formats for the relevant GET method/endpoint combinations.
 
 ## Conventions and Organization
 
@@ -166,6 +135,40 @@ NOTES:
 
 - **Usage Example**: At the time of an assessment, snapshots can be taken of both the SSP and the resolved profile catalog. The SSP snapshot can then be patched to import the resolved profile snapshot as a means of preserving the state of control definitions at the time of assessment.
 ---
+
+# FORMAT SPECIFICATION
+
+## Client Requests OSCAL Files From Server
+The OSCAL specification allows OSCAL content to exist as XML, JSON, or YAML. While the OSCAL REST OpenAPI specification uses JSON for most interactions, the following method/endpoint combinations must honor the `Accept` HTTP header for JSON, XML, and YAML:
+- `GET /{model-name}/{Identifier}`
+- `GET /{model-name}/{Identifier}/snapshot/{Identifier}`
+- `GET /profile/{Identifier}/resolved-catalog`
+- `GET /profile/{Identifier}/resolved-snapshot/{Identifier}`
+
+When `Accept` is set to:
+- `application/json` or `application/oscal+json` return the OSCAL content in JSON format;
+- `application/xml` (preferred by RFC 7303) or `text/xml` (deprecated by RFC 7303) or `application/oscal+xml` return the OSCAL content in XML format; or
+- `application/yaml` or `text/yaml` return the OSCAL content in YAML format.
+
+When returning the OSCAL content, the implementation _must_ set the `Content-type` header to:
+- `application/json` when returning the OSCAL content in JSON format;
+- `application/xml` when returning the OSCAL content in XML format; or
+- `application/yaml` when return the OSCAL content in YAML format.
+
+### Client Sends OSCAL Files To Server
+
+Similarly, XML, JSON or YAML OSCAL files may be used with the following method/endpoint combinations:
+- `POST /[model-name]`
+- `PUT /[model-name]/{Identifier}`
+
+In these cases, the client must include the `Content-type` HTML header and set it to one of the following:
+- `application/json` when sending an OSCAL file in JSON format;
+- `application/xml` when sending an OSCAL file in XML format; or
+- `application/yaml` when sending an OSCAL file in YAML format.
+
+The implementation _must_ accept all three OSCAL formats. OSCAL content sent to the server in any one of the three formats _must_ be made available in all three formats for the relevant GET method/endpoint combinations.
+
+
 # SUPPORTING INFORMATION
 
 ## Specification Versioning  
