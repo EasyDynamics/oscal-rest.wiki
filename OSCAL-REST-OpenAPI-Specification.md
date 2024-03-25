@@ -13,16 +13,14 @@ This is a DRAFT specification. Feedback is welcome and encouraged!
 The best way to express feedback or request changes about this DRAFT specification is by opening a new [GitHub issue](https://github.com/EasyDynamics/oscal-rest/issues) or by commenting on an existing issue if one already exists on the topic.
 
 
-
-
 ## Conventions and Organization
 
 In the content below, all endpoint syntax is provided as:
 
-| `METHOD /[model-name]`<br />`METHOD /[model-name]/{identifier}`<br />`METHOD /[model-name]/{identifier}/snapshot`<br />`METHOD /[model-name]/{identifier}/snapshot/{identifier}`<br />`METHOD /[model-name]/{identifier}/attachment`<br />`METHOD /[model-name]/{identifier}/attachment/{identifier}` |
+| `METHOD /{model-name}`<br />`METHOD /{model-name}/{identifier}`<br />`METHOD /{model-name}/{identifier}/snapshot`<br />`METHOD /{model-name}/{identifier}/snapshot/{identifier}`<br />`METHOD /{model-name}/{identifier}/attachment`<br />`METHOD /{model-name}/{identifier}/attachment/{identifier}` |
 |:--- |
 
-The `[model-name]` is always one of the seven root-level OSCAL model names exactly as they are defined in the OSCAL syntax. Simply replace `[model-name]` with any one of the following:
+The `{model-name}` is always one of the seven root-level OSCAL model names exactly as they are defined in the OSCAL syntax. Simply replace `{model-name}` with any one of the following:
 
 - `catalog`
 - `profile`
@@ -47,12 +45,11 @@ The following methods apply to every defined OSCAL model.
 
 | **Method** | **Description** |
 | --- | --- |
-| `GET /[model-name]` | Lists all items of that model type for which the user has access, including each item's ID and Title. |
-| `POST /[model-name]` | Adds a new item of that model type. |
-| `GET /[model-name]/{identifier}` | Gets a specific item of that model type by its identifier. |
-| `PUT /[model-name]/{identifier}` | Replaces a specific item of that model type by its identifier. |
-| `PATCH /[model-name]/{identifier}` | Adds to or replaces part of a specific item of that model type by its identifier. |
-| `DELETE /[model-name]/{identifier}` | Removes a specific item of that model type by its identifier. |
+| `GET /{model-name}` | Lists all items of that model type for which the user has access, including each item's ID and Title. |
+| `POST /{model-name}` | Adds a new item of that model type. |
+| `GET /{model-name}/{identifier}` | Gets a specific item of that model type by its identifier. |
+| `PUT /{model-name}/{identifier}` | Replaces a specific item of that model type by its identifier. |
+| `DELETE /{model-name}/{identifier}` | Removes a specific item of that model type by its identifier. |
 
 **NOTES**:
 
@@ -71,16 +68,12 @@ The following methods are available for making and managing point-in-time snapsh
 
 | **Method** | **Description** |
 | --- | --- |
-| `GET /[model-name]/{identifier}/snapshot` | Lists all snapshots of the identified item, including snapshot ID and date created. |
-| `POST /[model-name]/{identifier}/snapshot` | Creates a new snapshot of the identified item. |
-| `GET /[model-name]/{identifier}/snapshot/{identifier}` | Gets a specific snapshot. |
-| `PATCH /[model-name]/{identifier}/snapshot/{identifier}` | Adds to or replaces part of the specified snapshot |
-| `DELETE /[model-name]/{identifier}/snapshot/{identifier}` | Removes the identified snapshot. |
+| `GET /{model-name}/{identifier}/snapshot` | Lists all snapshots of the identified item, including snapshot ID and date created. |
+| `POST /{model-name}/{identifier}/snapshot` | Creates a new snapshot of the identified item. |
+| `GET /{model-name}/{identifier}/snapshot/{identifier}` | Gets a specific snapshot. |
+| `PUT /{model-name}/{identifier}/snapshot/{identifier}` | Adds to or replaces details about the snapshot |
+| `DELETE /{model-name}/{identifier}/snapshot/{identifier}` | Removes the identified snapshot. |
 
-**NOTES**:
-
-- No `PUT`: Due to the nature of snapshots, there is no `PUT`, as we would never replace a snapshot.
-- Limited Patching: We only allow patching for purposes of adding properties to the metadata or updating an import statement to point to a snapshot of the upstream item. We are considering whether the specification should formally limit a snapshot PATCH to only those functions.
 ---
 ## Attachment Endpoints
 
@@ -88,18 +81,13 @@ The following methods are available for managing attachments associated with an 
 
 | **Method** | **Description** |
 | --- | --- |
-| `GET /[model-name]/{identifier}/attachment` | Lists all the attachments of the identified OSCAL file stored within the repository. |
-| `POST /[model-name]/{identifier}/attachment` | Adds a new attachment to the repository, scoped to the identified OSCAL file and assigns an attachment ID to it. |
-| `GET /[model-name]/{identifier}/attachment/{identifier}` | Gets a specific attachment. |
-| `PUT /[model-name]/{identifier}/attachment/{identifier}` | Replaces a specific attachment with the file provided. |
-| `DELETE /[model-name]/{identifier}/attachment/{identifier}` | Removes a specific attachment. |
+| `GET /{model-name}/{identifier}/attachment` | Lists all the attachments of the identified OSCAL file stored within the repository. |
+| `POST /{model-name}/{identifier}/attachment` | Adds a new attachment to the repository, scoped to the identified OSCAL file and assigns an attachment ID to it. |
+| `GET /{model-name}/{identifier}/attachment/{UUID}` | Gets a specific attachment. |
+| `PUT /{model-name}/{identifier}/attachment/{UUID}` | Replaces a specific attachment with the file provided. |
+| `PUT /{model-name}/{identifier}/attachment/{UUID}/resource` | Replaces the back-matter resource details about the attachment. |
+| `DELETE /{model-name}/{identifier}/attachment/{UUID}` | Removes a specific attachment. |
 
-**NOTES**:
-
-- An OSCAL file within the repository would use the second GET endpoint for references to any attachment.
-- When `POST`ing an attachment, the OSCAL file should be updated (`PATCH`ed with the appropriate link to the attachment.)
-- For `DELETE`, some implementation details still need to be decided, such as whether the implementation should enforce referential integrity by blocking the delete if the OSCAL file (or any of its snapshots) still references the attachment.
-- There is no `PATCH` for attachments as they are often binary, thus a patch would be invalid. Attachments should always be replaced, not updated.
 
 **EXAMPLE**:
 
@@ -108,10 +96,8 @@ An SSP's authorization boundary diagram exists as a PDF attachment. (`boundary.p
 - The calling client uploads the `boundary.pdf` diagram into the repository using:<br />
 `POST /system-security-plan/{ssp-uuid-value}/attachment`
 - The implementation assigns an attachment identifier and returns that identifier to the calling client. ( `attachment-uuid-value` )
-- The calling client then sets or updates the reference to the attachment in the SSP by patching:
-`//system-characteristics/authorization-boundary/diagram/link/@href`
-with the value:
-`https://api.example.com/system-security-plan/{ssp-uuid-value}/attachment/{attachment-uuid-value}`
+- The calling client then sets or updates the reference to the attachment in the SSP using `PUT /{model-name}/{identifier}/attachment/{UUID}/resource`
+
 ---
 ## Profile Resolution Endpoints
 
@@ -158,8 +144,8 @@ When returning the OSCAL content, the implementation _must_ set the `Content-typ
 ### Client Sends OSCAL Files To Server
 
 Similarly, XML, JSON or YAML OSCAL files may be used with the following method/endpoint combinations:
-- `POST /[model-name]`
-- `PUT /[model-name]/{Identifier}`
+- `POST /{model-name}`
+- `PUT /{model-name}/{Identifier}`
 
 In these cases, the client must include the `Content-type` HTML header and set it to one of the following:
 - `application/json` when sending an OSCAL file in JSON format;
