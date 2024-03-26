@@ -4,7 +4,7 @@ The proposed OSCAL REST OpenAPI specification is defined using the OpenAPI 3.0 s
 
 Each OSCAL model has a primary set of REST API endpoints for the OSCAL content itself, as well as endpoints for snapshots and attachments. OSCAL profiles have an additional set of endpoints related to resolved profiles and snapshots of resolved profiles.
 
-| The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest](https://app.swaggerhub.com/apis-docs/brian-easyd/oscal-rest) |
+| The proposed OSCAL REST API specification is expressed using the OpenAPI 3.0 standard here:<br />[https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml)<br /><br />The spec may be more easily viewed using Swagger:<br />[https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml](https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/EasyDynamics/oscal-rest/RefactorRestAPI/basicRestapi.yaml) |
 | --- |
 
 ## Please Provide Feedback
@@ -35,9 +35,9 @@ Further, the REST API specification requires implementation-assigned unique iden
 The remaining sections of this document are organized as follows:
 
 - **Primary Endpoints** – endpoints that interact with the working copy of the OSCAL files themselves.
-- **Snapshot Endpoints** – endpoints that allow the creation and management of snapshots for a given OSCAL file, providing for version history.
-- **Attachment Endpoints** – endpoints that allow any file type to be attached to an OSCAL file.
-- **Profile Resolution Endpoints** – endpoints that perform live profile resolution and the management of snapshot-in-time profile resolution.
+- **Snapshot Endpoints** – endpoints that allow the creation and management of snapshots for OSCAL content, providing for version history.
+- **Attachment Endpoints** – endpoints that allow the management of attachments to OSCAL content, and handle any file type.
+- **Profile Resolution Endpoints** – endpoints that perform live profile resolution as well as the management of snapshot-in-time profile resolution.
 
 ## Primary Endpoints
 
@@ -53,14 +53,14 @@ The following methods apply to every defined OSCAL model.
 
 **NOTES**:
 
-- The implementation assigns and returns an identifier following a `POST` method.
 - The first `GET` method returns a list of accessible content with the implementation-assigned identifiers.
-- OSCAL-compliant UUIDs are highly encouraged, but not required.
-  - NOTE: OSCAL requires only lower-case characters for hex values `a` through `f` in UUID values.
-- OSCAL import statements should reference other files within the repository using the REST `GET` method.
+- The implementation assigns and returns an identifier following a `POST` method.
+- [RFC-4122 compliant](https://datatracker.ietf.org/doc/html/rfc4122) v4 or v5 UUIDs are highly encouraged, but not required.
+  - NOTE: RFC-4122 requires only lower-case characters for hex values `a` through `f` in UUID values.
+- OSCAL `import` and `href` values *should* reference other files within the repository using the OSCAL REST OpenAPI `GET` endpoints.
   - Example: A profile's import catalog statement would reference a catalog within the repository using:<br />
  `"href" : "https://api.example.com/catalog/a81f0611-3404-40d9-9d97-fcb067989af8"`
-  - If the catalog is public/read-only or the user has access, this would resolve by any OSCAL tool that can reach `api.example.com`.
+  - If the catalog is public/read-only or the user has access, this would resolve by any OSCAL tool that can reach the server.
 ---
 ## Snapshot Endpoints
 
