@@ -111,7 +111,7 @@ The following profile resolution methods are available.
 
 | **Method** | **Description** |
 | --- | --- |
-| `GET /profile/{identifier}/resolved` | Returns a resolved profile catalog based on current content. |
+| `GET /profile/{identifier}/resolved-catalog` | Returns a resolved profile catalog based on current content. |
 | `POST /profile/{identifier}/resolved-snapshot` | Caches a resolved profile catalog at a point in time. |
 | `GET /profile/{identifier}/resolved-snapshot` | Retrieves the list of cached resolved profile catalogs, including their ID and resolution timestamp. |
 | `GET /profile/{identifier}/resolved-snapshot{identifier}` | Retrieves a specific resolved profile catalog snapshot. |
