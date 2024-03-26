@@ -1,3 +1,8 @@
+|  STOP - STOP - STOP - STOP - STOP - STOP - STOP - STOP - STOP - STOP<br />This article has been frozen and is now being maintained in the OSCAL.io Knowledge Base<br />[https://docs.oscal.io/docs/oscal-rest-openapi](https://docs.oscal.io/docs/oscal-rest-openapi)|
+| --- |
+
+---
+
 # DRAFT ‐ For Public Review and Feedback
 
 The proposed OSCAL REST OpenAPI specification is defined using the OpenAPI 3.1 standard. It addresses OSCAL XML, OSCAL JSON and OSCAL YAML content for all seven OSCAL models and provides for identity assertion.
